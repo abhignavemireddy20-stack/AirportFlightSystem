@@ -1,0 +1,11 @@
+# Flight History Log (CSV format)
+# Columns: recordType,id,flightNumber,airline,source,destination,departureTime,arrivalTime,aircraftType,priority,status,sequenceNumber,gate,emergencyNote,eventTime,remarks
+DEPARTED,995,AI-115,Air India,DEL,JFK,11:30,18:20,Boeing 777-300ER,NORMAL,DEPARTED,101,A2,,2026-12-28 11:32:00,Cleared via Runway 28L
+DEPARTED,996,6E-308,IndiGo,DEL,GOI,12:15,14:45,Airbus A320neo,HIGH,DEPARTED,102,B3,,2026-12-28 12:17:00,Priority slot dispatched
+EMERGENCY,997,EK-510,Emirates,DEL,DXB,12:40,15:10,Airbus A380-800,EMERGENCY,DEPARTED,103,EM-1,Diplomatic medical evacuation,2026-12-28 12:42:00,Emergency priority clearance granted
+DEPARTED,997,EK-510,Emirates,DEL,DXB,12:40,15:10,Airbus A380-800,EMERGENCY,DEPARTED,103,EM-1,Diplomatic medical evacuation,2026-12-28 12:45:00,Departed ahead of queue via Runway 29R
+CANCELLED,998,SG-401,SpiceJet,DEL,HYD,13:05,15:25,Boeing 737-800,NORMAL,CANCELLED,104,B4,,2026-12-28 12:55:00,Weather diversion - cancelled by airline ops
+DEPARTED,999,QR-578,Qatar Airways,DEL,DOH,13:30,15:50,Boeing 787-9,HIGH,DEPARTED,105,C3,,2026-12-28 13:32:00,On-time departure
+CANCELLED,1000,UK-945,Vistara,DEL,BOM,14:00,16:15,Airbus A320neo,NORMAL,CANCELLED,106,A5,,2026-12-28 13:45:00,Aircraft rotation delay - cancelled
+EMERGENCY,1003,EK-511,Emirates,DEL,DXB,15:40,18:10,Boeing 777-300ER,EMERGENCY,WAITING,3,EM-1,Medical emergency passenger on board,2026-12-28 13:10:00,Flagged as Emergency during registration
+EMERGENCY,1008,BA-142,British Airways,DEL,LHR,17:30,22:55,Airbus A350-1000,EMERGENCY,WAITING,8,EM-2,Engine sensor alert - priority clearance required,2026-12-28 13:35:00,Flagged as Emergency during registration

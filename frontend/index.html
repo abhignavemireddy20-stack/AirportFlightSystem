@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroCommand — Airport Flight Scheduling & Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.2 2.6L9 13l-2.5 2.5-2.8-.7-1.2 1.2 3.8 2.2 2.2 3.8 1.2-1.2-.7-2.8L11.5 15l3.5 6.5 2.6-1.2c.5-.2.8-.6.7-1.1z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">AeroCommand</span>
+          <span class="brand-subtitle">ATC Flight Operations</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" title="Close menu" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Main Navigation">
+        <div class="nav-group-label">Operations</div>
+        <button class="nav-item active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="flights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L14.5 9H22l-6 4.5L18.5 21 12 16.5 5.5 21 8 13.5 2 9h7.5L12 2z" style="display:none"/><path d="M4 17h16M5 13l14-4-2-3-5 1-3-3-2 1 1.5 3.5L5 11v2z"/></svg>
+          <span>Flight Management</span>
+        </button>
+        <button class="nav-item" data-section="schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <span>Schedule Flights</span>
+          <span class="nav-badge" id="badgePQ">0</span>
+        </button>
+        <button class="nav-item" data-section="emergency">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          <span>Emergency Flights</span>
+          <span class="nav-badge danger" id="badgeEmergency">0</span>
+        </button>
+        <button class="nav-item" data-section="queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h14M3 12h14M3 18h10M19 15l3 3-3 3"/></svg>
+          <span>Departure Queue</span>
+          <span class="nav-badge amber" id="badgeQueue">0</span>
+        </button>
+
+        <div class="nav-group-label">Analytics</div>
+        <button class="nav-item" data-section="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Flight Search</span>
+        </button>
+        <button class="nav-item" data-section="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+          <span>Flight History</span>
+        </button>
+        <button class="nav-item" data-section="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Reports and Statistics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ds-sync-mini">
+          <div class="ds-sync-title">
+            <span class="status-dot live" id="backendDot"></span>
+            <span id="backendStatusText">Connecting C++ API...</span>
+          </div>
+          <div class="ds-sync-grid">
+            <div><span>Heap</span><strong id="miniHeapCount">-</strong></div>
+            <div><span>BST</span><strong id="miniBstCount">-</strong></div>
+            <div><span>PQ</span><strong id="miniPqCount">-</strong></div>
+            <div><span>FIFO</span><strong id="miniQueueCount">-</strong></div>
+          </div>
+        </div>
+        <div class="footer-meta">C++17 REST Engine · CSV Storage</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time airport departure &amp; priority operations overview</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="liveClock">--:--:--</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="refreshBtn" title="Refresh data from C++ backend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="quickAddFlightBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add Flight</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- 1. DASHBOARD -->
+        <section class="page-section active" id="section-dashboard">
+          <div id="dashboardEmergencyBanner" class="emergency-banner hidden"></div>
+
+          <div class="kpi-grid kpi-grid-5">
+            <div class="kpi-card">
+              <div class="kpi-icon navy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M5 13l14-4-2-3-5 1-3-3-2 1 1.5 3.5L5 11v2z"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Scheduled</span>
+                <span class="kpi-value" id="kpiTotalScheduled">0</span>
+                <span class="kpi-note">Active flights in system</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Waiting Departure</span>
+                <span class="kpi-value" id="kpiWaiting">0</span>
+                <span class="kpi-note">In FIFO departure queue</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Flights Departed</span>
+                <span class="kpi-value" id="kpiDeparted">0</span>
+                <span class="kpi-note">Cleared &amp; logged</span>
+              </div>
+            </div>
+            <div class="kpi-card emergency-kpi">
+              <div class="kpi-icon red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Emergency Flights</span>
+                <span class="kpi-value" id="kpiEmergency">0</span>
+                <span class="kpi-note">Highest priority clearance</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Available Slots</span>
+                <span class="kpi-value" id="kpiSlots">0</span>
+                <span class="kpi-note" id="kpiSlotsNote">Of 20 runway slots</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-main">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Upcoming Flight Schedule</h2>
+                  <p class="card-desc">Next active flights ordered by departure time &amp; priority</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-goto="flights">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Flight</th>
+                      <th>Route</th>
+                      <th>Dep / Arr</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Gate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardUpcomingBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Flight Status Summary</h2>
+                  <p class="card-desc">Live distribution from C++ backend</p>
+                </div>
+              </div>
+              <div class="status-summary-wrap">
+                <div class="donut-container" id="dashboardDonut"></div>
+                <div class="status-legend" id="dashboardStatusLegend"></div>
+              </div>
+              <div class="ds-health-bar">
+                <div class="ds-pill" id="dashDsHeap">Heap: 0</div>
+                <div class="ds-pill" id="dashDsBst">BST: 0</div>
+                <div class="ds-pill" id="dashDsPq">PQ: 0</div>
+                <div class="ds-pill" id="dashDsQueue">FIFO: 0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-bottom">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Emergency Flight Alerts</h2>
+                  <p class="card-desc">Active flights flagged for urgent runway clearance</p>
+                </div>
+                <button class="btn btn-danger-outline btn-sm" data-goto="emergency">Manage Alerts</button>
+              </div>
+              <div id="dashboardEmergencyList" class="alert-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recently Departed</h2>
+                  <p class="card-desc">Latest departures recorded in <code>flight_history.txt</code></p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-goto="history">History</button>
+              </div>
+              <div id="dashboardRecentDeparted" class="compact-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Live Data Structure Log</h2>
+                  <p class="card-desc">Recent C++ backend operations</p>
+                </div>
+              </div>
+              <div id="dashboardOpLog" class="op-log-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. FLIGHT MANAGEMENT -->
+        <section class="page-section" id="section-flights">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="flightFormTitle">Register New Flight</h2>
+                <p class="card-desc">Synchronizes automatically with BST, Min-Heap, Priority Queue &amp; CSV storage</p>
+              </div>
+              <span class="auto-id-pill">Auto Flight ID: <strong id="formFlightIdDisplay">#1013</strong></span>
+            </div>
+            <form id="flightForm" class="flight-form" novalidate>
+              <input type="hidden" id="editFlightId" value="" />
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fNumber">Flight Number *</label>
+                  <input type="text" id="fNumber" placeholder="e.g., AI-405" required maxlength="16" />
+                </div>
+                <div class="form-field">
+                  <label for="fAirline">Airline Name *</label>
+                  <input type="text" id="fAirline" placeholder="e.g., Air India" required />
+                </div>
+                <div class="form-field">
+                  <label for="fSource">Source Airport *</label>
+                  <input type="text" id="fSource" placeholder="e.g., DEL" required maxlength="5" />
+                </div>
+                <div class="form-field">
+                  <label for="fDest">Destination Airport *</label>
+                  <input type="text" id="fDest" placeholder="e.g., LHR" required maxlength="5" />
+                </div>
+                <div class="form-field">
+                  <label for="fDepTime">Departure Time (24h) *</label>
+                  <input type="time" id="fDepTime" required />
+                </div>
+                <div class="form-field">
+                  <label for="fArrTime">Arrival Time (24h) *</label>
+                  <input type="time" id="fArrTime" required />
+                </div>
+                <div class="form-field">
+                  <label for="fAircraft">Aircraft Type *</label>
+                  <input type="text" id="fAircraft" placeholder="e.g., Boeing 787-8" required />
+                </div>
+                <div class="form-field">
+                  <label for="fPriority">Priority Level *</label>
+                  <select id="fPriority">
+                    <option value="NORMAL">Normal</option>
+                    <option value="HIGH">High</option>
+                    <option value="EMERGENCY">Emergency</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fStatus">Flight Status *</label>
+                  <select id="fStatus">
+                    <option value="SCHEDULED">Scheduled</option>
+                    <option value="WAITING">Waiting (Add to Departure Queue)</option>
+                    <option value="DEPARTED">Departed</option>
+                    <option value="CANCELLED">Cancelled</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fGate">Gate (Optional)</label>
+                  <input type="text" id="fGate" placeholder="Auto-assigned if blank" maxlength="8" />
+                </div>
+                <div class="form-field form-span-2">
+                  <label for="fEmergencyNote">Emergency / Remarks Note</label>
+                  <input type="text" id="fEmergencyNote" placeholder="Optional emergency justification or operational remark" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <div id="flightFormError" class="form-error hidden"></div>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">Cancel Edit</button>
+                  <button type="reset" class="btn btn-outline" id="resetFlightFormBtn">Clear Form</button>
+                  <button type="submit" class="btn btn-primary" id="submitFlightBtn">Register Flight</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>All Registered Flights</h2>
+                <p class="card-desc">Search, sort, update, escalate to emergency, enqueue, cancel, or delete flights</p>
+              </div>
+              <span class="count-chip" id="flightsTableCount">0 flights</span>
+            </div>
+            <div class="toolbar">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="mgmtSearchInput" placeholder="Search ID, flight #, airline, route..." />
+              </div>
+              <select id="mgmtPriorityFilter" class="filter-select">
+                <option value="ALL">All Priorities</option>
+                <option value="EMERGENCY">Emergency</option>
+                <option value="HIGH">High</option>
+                <option value="NORMAL">Normal</option>
+              </select>
+              <select id="mgmtStatusFilter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="WAITING">Waiting</option>
+                <option value="DEPARTED">Departed</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+              <select id="mgmtSortSelect" class="filter-select">
+                <option value="id:asc">Sort: Flight ID (Asc)</option>
+                <option value="id:desc">Sort: Flight ID (Desc)</option>
+                <option value="departuretime:asc">Sort: Departure Time</option>
+                <option value="priority:asc">Sort: Priority (High First)</option>
+                <option value="airline:asc">Sort: Airline (A-Z)</option>
+                <option value="destination:asc">Sort: Destination (A-Z)</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Aircraft</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Seq #</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="mgmtFlightsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SCHEDULE FLIGHTS (PRIORITY QUEUE) -->
+        <section class="page-section" id="section-schedule">
+          <div class="info-banner">
+            <div>
+              <strong>Manual Priority Queue (Sorted Linked List)</strong> — Flights are ordered strictly by
+              <span class="inline-tag red">1. EMERGENCY</span>
+              <span class="inline-tag amber">2. HIGH</span>
+              <span class="inline-tag sky">3. NORMAL</span>
+              and maintain <strong>FIFO scheduling order</strong> (lowest <code>Seq #</code>) for equal priority.
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="pqProcessBtn">Process Highest-Priority Flight</button>
+              <button class="btn btn-outline" data-goto="flights">+ New Flight</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Pending in PQ</span>
+                <span class="kpi-value" id="pqTotalCount">0</span>
+                <span class="kpi-note">Total active flights</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Tier 1 · Emergency</span>
+                <span class="kpi-value" id="pqEmergencyCount">0</span>
+                <span class="kpi-note">Processed first</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Tier 2 · High</span>
+                <span class="kpi-value" id="pqHighCount">0</span>
+                <span class="kpi-note">Processed second</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Tier 3 · Normal</span>
+                <span class="kpi-value" id="pqNormalCount">0</span>
+                <span class="kpi-note">FIFO order retained</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Priority Queue Dispatch Lanes</h2>
+                <p class="card-desc">Visual grouping showing FIFO tie-breaking inside each priority tier</p>
+              </div>
+            </div>
+            <div class="pq-lanes" id="pqLanesContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Exact Linked-List Priority Queue Order</h2>
+                <p class="card-desc">Head (Position #1) is dequeued first in <code>O(1)</code> time</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Flight ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Priority</th>
+                    <th>FIFO Seq #</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pqTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. EMERGENCY FLIGHTS -->
+        <section class="page-section" id="section-emergency">
+          <div class="emergency-command-grid">
+            <div class="card emergency-card-accent">
+              <div class="card-header">
+                <div>
+                  <h2>Active Emergency Flights</h2>
+                  <p class="card-desc">Flights receiving highest priority clearance (Priority Rank #1)</p>
+                </div>
+                <button class="btn btn-danger btn-sm" id="dispatchTopEmergencyBtn">Extract Highest Priority</button>
+              </div>
+              <div id="activeEmergencyCards" class="emergency-cards-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Authorize Emergency Escalation</h2>
+                  <p class="card-desc">Staff action to promote any active flight to Emergency priority</p>
+                </div>
+              </div>
+              <form id="escalateForm" class="stack-form">
+                <div class="form-field">
+                  <label for="escalateFlightSelect">Select Active Flight *</label>
+                  <select id="escalateFlightSelect" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="escalateReason">Emergency Justification *</label>
+                  <textarea id="escalateReason" rows="3" placeholder="e.g., Medical emergency on board, engine warning, diplomatic priority..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger">Mark as Emergency Priority</button>
+              </form>
+              <div class="callout-box mt-16">
+                <strong>What happens in C++?</strong>
+                <ul>
+                  <li><code>BST.updateFlight()</code> sets priority to <code>EMERGENCY (1)</code>.</li>
+                  <li><code>MinHeap.heapifyUp()</code> bubbles the flight toward root index <code>[0]</code>.</li>
+                  <li><code>PriorityQueue</code> moves the flight to Tier 1 preserving FIFO order.</li>
+                  <li>Event is permanently appended to <code>data/flight_history.txt</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Emergency Flight History Log</h2>
+                <p class="card-desc">All current and past emergency escalations &amp; clearances</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event Time</th>
+                    <th>ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Status</th>
+                    <th>Emergency Note / Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="emergencyHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. DEPARTURE QUEUE (FIFO) -->
+        <section class="page-section" id="section-queue">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>FIFO Departure Queue Controls</h2>
+                <p class="card-desc">Manual linked-list Queue (<code>frontPtr</code> → <code>rearPtr</code>) · First-In, First-Out runway dispatch</p>
+              </div>
+              <div class="queue-controls-inline">
+                <select id="enqueueFlightSelect" class="filter-select"></select>
+                <button class="btn btn-outline" id="enqueueFlightBtn">Add to Queue (Enqueue)</button>
+                <button class="btn btn-primary" id="dequeueFlightBtn">Process Next Departure (Dequeue)</button>
+              </div>
+            </div>
+            <div class="queue-meta-strip">
+              <div class="meta-box"><span>Queue Size</span><strong id="queueSizeDisplay">0</strong></div>
+              <div class="meta-box"><span>FRONT (Next to Depart)</span><strong id="queueFrontDisplay">Empty</strong></div>
+              <div class="meta-box"><span>REAR (Last Enqueued)</span><strong id="queueRearDisplay">Empty</strong></div>
+              <div class="meta-box"><span>Complexity</span><strong>Enqueue O(1) · Dequeue O(1)</strong></div>
+            </div>
+            <div class="fifo-pipeline-wrap">
+              <div class="fifo-pipeline" id="fifoPipeline"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Current Order of Departure</h2>
+                <p class="card-desc">Flights cleared and waiting on taxiway / gate in exact FIFO sequence</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Position</th>
+                    <th>Flight ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Gate</th>
+                    <th>Priority</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="departureQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. FLIGHT SEARCH -->
+        <section class="page-section" id="section-search">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Advanced Flight Search &amp; Filter</h2>
+                <p class="card-desc">Search by Flight ID (BST fast lookup), Flight Number, Airline, Destination, Status, Priority &amp; Departure Time</p>
+              </div>
+            </div>
+            <form id="advancedSearchForm" class="search-form-grid">
+              <div class="form-field">
+                <label for="sQuery">Keyword (ID / Flight # / Airline / Dest)</label>
+                <input type="text" id="sQuery" placeholder="e.g., 1003, EK-511, Emirates, DXB" />
+              </div>
+              <div class="form-field">
+                <label for="sAirline">Airline</label>
+                <input type="text" id="sAirline" placeholder="e.g., Air India" />
+              </div>
+              <div class="form-field">
+                <label for="sDestination">Destination Code</label>
+                <input type="text" id="sDestination" placeholder="e.g., LHR" />
+              </div>
+              <div class="form-field">
+                <label for="sStatus">Status</label>
+                <select id="sStatus">
+                  <option value="ALL">All Statuses</option>
+                  <option value="SCHEDULED">Scheduled</option>
+                  <option value="WAITING">Waiting</option>
+                  <option value="DEPARTED">Departed</option>
+                  <option value="CANCELLED">Cancelled</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="sPriority">Priority Level</label>
+                <select id="sPriority">
+                  <option value="ALL">All Priorities</option>
+                  <option value="EMERGENCY">Emergency</option>
+                  <option value="HIGH">High</option>
+                  <option value="NORMAL">Normal</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="sTimeFrom">Departure From</label>
+                <input type="time" id="sTimeFrom" />
+              </div>
+              <div class="form-field">
+                <label for="sTimeTo">Departure To</label>
+                <input type="time" id="sTimeTo" />
+              </div>
+              <div class="form-field search-btns">
+                <button type="submit" class="btn btn-primary">Search Flights</button>
+                <button type="button" class="btn btn-outline" id="sResetBtn">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Search Results</h2>
+                <p class="card-desc" id="searchResultHint">Showing all records from C++ backend</p>
+              </div>
+              <span class="count-chip" id="searchResultCount">0 results</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Gate</th>
+                  </tr>
+                </thead>
+                <tbody id="searchResultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. FLIGHT HISTORY -->
+        <section class="page-section" id="section-history">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Permanent Flight History</h2>
+                <p class="card-desc">Loaded &amp; persisted via C++ File Handling (<code>data/flight_history.txt</code>)</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-outline btn-sm" id="exportHistoryCsvBtn">Export CSV</button>
+              </div>
+            </div>
+            <div class="tab-bar" id="historyTabs">
+              <button class="tab-btn active" data-history-type="ALL">All Records</button>
+              <button class="tab-btn" data-history-type="DEPARTED">Completed Departures</button>
+              <button class="tab-btn" data-history-type="CANCELLED">Cancelled Flights</button>
+              <button class="tab-btn" data-history-type="EMERGENCY">Emergency History</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Record Type</th>
+                    <th>Event Time</th>
+                    <th>Flight ID</th>
+                    <th>Flight #</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. REPORTS AND STATISTICS -->
+        <section class="page-section" id="section-reports">
+          <div class="kpi-grid kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Flights Managed</span>
+                <span class="kpi-value" id="repTotalManaged">0</span>
+                <span class="kpi-note">Active + historical records</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Departed</span>
+                <span class="kpi-value" id="repTotalDeparted">0</span>
+                <span class="kpi-note">Completed runway departures</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Cancelled</span>
+                <span class="kpi-value" id="repTotalCancelled">0</span>
+                <span class="kpi-note">Cancelled flights recorded</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Emergency</span>
+                <span class="kpi-value" id="repTotalEmergency">0</span>
+                <span class="kpi-note">Active &amp; historical emergencies</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reports-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Flights Grouped by Airline</h2>
+                  <p class="card-desc">Dynamic aggregation across active &amp; archived flights</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="printReportBtn">Print Report</button>
+              </div>
+              <div id="airlineChart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Flights Grouped by Destination</h2>
+                  <p class="card-desc">Most active outbound airport routes</p>
+                </div>
+              </div>
+              <div id="destinationChart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Priority Distribution</h2>
+                  <p class="card-desc">Current flights grouped by urgency tier</p>
+                </div>
+              </div>
+              <div id="priorityBreakdown" class="breakdown-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Status Breakdown</h2>
+                  <p class="card-desc">Distribution across Scheduled, Waiting, Departed &amp; Cancelled</p>
+                </div>
+              </div>
+              <div id="statusBreakdown" class="breakdown-bars"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-input-wrap hidden" id="modalInputWrap">
+        <label for="modalReasonInput" id="modalInputLabel">Reason</label>
+        <input type="text" id="modalReasonInput" placeholder="Enter reason..." />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

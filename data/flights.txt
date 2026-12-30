@@ -1,0 +1,15 @@
+# Flight Persistence File (CSV format)
+# Stored in balanced ID order for clear initial Binary Search Tree visualization
+# Columns: id,flightNumber,airline,source,destination,departureTime,arrivalTime,aircraftType,priority,status,sequenceNumber,gate,emergencyNote,createdAt,processedAt
+1006,QR-579,Qatar Airways,DEL,DOH,16:45,19:05,Boeing 787-9,NORMAL,SCHEDULED,6,C3,,2026-12-28 13:25:00,
+1003,EK-511,Emirates,DEL,DXB,15:40,18:10,Boeing 777-300ER,EMERGENCY,WAITING,3,EM-1,Medical emergency passenger on board,2026-12-28 13:10:00,
+1009,SQ-403,Singapore Airlines,DEL,SIN,18:00,02:15,Airbus A380-800,HIGH,SCHEDULED,9,C4,,2026-12-28 13:40:00,
+1001,AI-101,Air India,DEL,LHR,15:10,20:30,Boeing 787-8,NORMAL,SCHEDULED,1,A1,,2026-12-28 13:00:00,
+1004,UK-815,Vistara,DEL,BLR,16:00,18:45,Airbus A321neo,NORMAL,WAITING,4,A4,,2026-12-28 13:15:00,
+1008,BA-142,British Airways,DEL,LHR,17:30,22:55,Airbus A350-1000,EMERGENCY,WAITING,8,EM-2,Engine sensor alert - priority clearance required,2026-12-28 13:35:00,
+1011,AI-302,Air India,DEL,SYD,19:00,07:10,Boeing 787-8,NORMAL,SCHEDULED,11,A3,,2026-12-28 13:50:00,
+1002,6E-204,IndiGo,DEL,BOM,15:25,17:35,Airbus A320neo,HIGH,WAITING,2,B2,,2026-12-28 13:05:00,
+1005,LH-761,Lufthansa,DEL,FRA,16:20,21:40,Airbus A350-900,HIGH,SCHEDULED,5,C1,,2026-12-28 13:20:00,
+1007,SG-8194,SpiceJet,DEL,MAA,17:05,19:50,Boeing 737-800,NORMAL,SCHEDULED,7,B5,,2026-12-28 13:30:00,
+1010,6E-512,IndiGo,DEL,CCU,18:20,20:35,Airbus A320neo,NORMAL,SCHEDULED,10,B1,,2026-12-28 13:45:00,
+1012,AF-225,Air France,DEL,CDG,19:40,01:25,Boeing 777-200ER,HIGH,WAITING,12,C2,,2026-12-28 13:55:00,

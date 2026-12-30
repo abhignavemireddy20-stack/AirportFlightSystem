@@ -1,0 +1,4 @@
+backend/*.exe
+backend/*.o
+*.bak
+.vercel/

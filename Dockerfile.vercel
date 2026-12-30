@@ -1,0 +1,26 @@
+FROM alpine:3.20 AS builder
+
+RUN apk add --no-cache g++
+
+WORKDIR /src
+COPY backend/ ./backend/
+
+RUN g++ -std=c++17 -O2 -pthread \
+    backend/main.cpp backend/Flight.cpp backend/AirportManager.cpp \
+    -o /src/airport_server
+
+FROM alpine:3.20
+
+RUN apk add --no-cache libstdc++ libgcc
+
+WORKDIR /app
+COPY --from=builder /src/airport_server /app/airport_server
+COPY frontend/ /app/frontend/
+COPY data/ /app/data/
+
+ENV PORT=80
+ENV DATA_DIR=/tmp/data
+
+EXPOSE 80
+
+CMD ["sh", "-c", "mkdir -p \"$DATA_DIR\" && cp -n /app/data/*.txt \"$DATA_DIR/\" 2>/dev/null || true; exec /app/airport_server \"${PORT:-80}\""]

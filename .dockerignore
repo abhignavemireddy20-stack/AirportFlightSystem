@@ -1,0 +1,5 @@
+backend/*.exe
+backend/*.o
+*.bak
+.git
+.vercel
